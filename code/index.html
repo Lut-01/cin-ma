@@ -3,7 +3,133 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title></title>
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="../img/popcorn.png" />
+    <title>MovieStream</title>
   </head>
-  <body></body>
+  <body>
+    <div class="rayures" aria-hidden="true"></div>
+
+    <header id="site_header">
+      <p class="Titre"><span aria-hidden="true">🍿</span>MovieStream</p>
+      <nav aria-label="Barre de Navigation">
+        <ul class="nav">
+          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <li><a href="search.html">Recherche</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="rayures" aria-hidden="true"></div>
+    <p class="surligner" id="statut" aria-live="polite"></p>
+
+    <main id="contenu">
+      <h1>Films tendances</h1>
+      <div class="zone_films">
+        <button
+          class="fleche_gauche"
+          type="button"
+          id="precedent"
+          aria-label="Film Precedent"
+          disabled
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </button>
+        <ul class="movie_list" id="movie-list">
+          <li>
+            <article class="movie_card">
+              <img
+                src="img/affiche_GardiensDeLaGalaxie.jpg"
+                alt="Affiche du film Gardiens of the Galaxy"
+              />
+              <div class="description">
+                <h2>Gardiens of the Galaxy</h2>
+                <p>
+                  Une bande de hors-la-loi vas devoir faire équipe pour sauver
+                  la galaxie.
+                </p>
+
+                <a class="bouton" href="movie.html?id=tt2015381">
+                  En savoir plus
+                  <span class="surligner">sur Gardiens of the Galaxy </span>
+                </a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="movie_card">
+              <img
+                src="img/affiche_AD.webp"
+                alt="Affiche du film Avengers Doomsday"
+              />
+              <div class="description">
+                <h2>Avengers Doomsday</h2>
+                <p>
+                  Les plus grand héros vont devoir s'allier face au plus
+                  dangereux super-vilain du multivers.
+                </p>
+
+                <a class="bouton" href="movie.html?id=tt1375666">
+                  En savoir plus
+                  <span class="surligner">sur Avengers Doomsday </span>
+                </a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="movie_card">
+              <img
+                src="img/affiche_Odyssé.webp"
+                alt="Affiche du film L'Odyssée"
+              />
+              <div class="description">
+                <h2>L'Odyssée</h2>
+                <p>
+                  Suivait Ulysse à travers la Grèce, tentant de rentrer chez
+                  lui.
+                </p>
+
+                <a class="bouton" href="movie.html">
+                  En savoir plus
+                  <span class="surligner">sur L'Odyssée </span>
+                </a>
+              </div>
+            </article>
+          </li>
+          <li>
+            <article class="movie_card">
+              <img
+                src="img/Affiche_le_corset.webp"
+                alt="Affiche du film le corset"
+              />
+              <div class="description">
+                <h2>Le Corset</h2>
+                <p>Un petit garçons doit surmonter un problème penchant.</p>
+
+                <a class="bouton" href="movie.htm">
+                  En savoir plus
+                  <span class="surligner">sur Le Corset </span>
+                </a>
+              </div>
+            </article>
+          </li>
+        </ul>
+
+        <button
+          class="fleche_droite"
+          type="button"
+          id="suivant"
+          aria-label="Film suivant"
+        >
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </main>
+    <footer class="bas">
+      <p>Données prises sur OMDb</p>
+    </footer>
+  </body>
 </html>
