@@ -23,7 +23,89 @@
     <p class="surligner" id="statut" aria-live="polite"></p>
 
     <main id="contenu">
-      <h1>Films tendances</h1>
+      <div class="titre_films">
+        <h1>Films tendances</h1>
+      </div>
+      <ul class="grille_films">
+        <li>
+          <article class="movie_card">
+            <img
+              src="img/affiche_GardiensDeLaGalaxie.jpg"
+              alt="Affiche du film Gardiens of the Galaxy"
+            />
+            <div class="description">
+              <h2>Gardiens of the Galaxy</h2>
+              <p>
+                Une bande de hors-la-loi vas devoir faire équipe pour sauver la
+                galaxie.
+              </p>
+
+              <a class="bouton" href="movie.html?id=tt2015381">
+                En savoir plus
+                <span class="surligner">sur Gardiens of the Galaxy </span>
+              </a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="movie_card">
+            <img
+              src="img/affiche_AD.webp"
+              alt="Affiche du film Avengers Doomsday"
+            />
+            <div class="description">
+              <h2>Avengers Doomsday</h2>
+              <p>
+                Les plus grand héros vont devoir s'allier face au plus dangereux
+                super-vilain du multivers.
+              </p>
+
+              <a class="bouton" href="movie.html?id=tt1375666">
+                En savoir plus
+                <span class="surligner">sur Avengers Doomsday </span>
+              </a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="movie_card">
+            <img
+              src="img/affiche_Odysse.webp"
+              alt="Affiche du film L'Odyssée"
+            />
+            <div class="description">
+              <h2>L'Odyssée</h2>
+              <p>
+                Suivait Ulysse à travers la Grèce, tentant de rentrer chez lui.
+              </p>
+
+              <a class="bouton" href="movie.html">
+                En savoir plus
+                <span class="surligner">sur L'Odyssée </span>
+              </a>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="movie_card">
+            <img
+              src="img/Affiche_le_corset.webp"
+              alt="Affiche du film le corset"
+            />
+            <div class="description">
+              <h2>Le Corset</h2>
+              <p>Un petit garçons doit surmonter un problème penchant.</p>
+
+              <a class="bouton" href="movie.htm">
+                En savoir plus
+                <span class="surligner">sur Le Corset </span>
+              </a>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <h2 class="titre_section">Autre Films</h2>
+
       <div class="zone_films">
         <button
           class="fleche_gauche"
@@ -36,85 +118,8 @@
             <path d="M15 5l-7 7 7 7" />
           </svg>
         </button>
-        <ul class="movie_list" id="movie-list">
-          <li>
-            <article class="movie_card">
-              <img
-                src="img/affiche_GardiensDeLaGalaxie.jpg"
-                alt="Affiche du film Gardiens of the Galaxy"
-              />
-              <div class="description">
-                <h2>Gardiens of the Galaxy</h2>
-                <p>
-                  Une bande de hors-la-loi vas devoir faire équipe pour sauver
-                  la galaxie.
-                </p>
 
-                <a class="bouton" href="movie.html?id=tt2015381">
-                  En savoir plus
-                  <span class="surligner">sur Gardiens of the Galaxy </span>
-                </a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="movie_card">
-              <img
-                src="img/affiche_AD.webp"
-                alt="Affiche du film Avengers Doomsday"
-              />
-              <div class="description">
-                <h2>Avengers Doomsday</h2>
-                <p>
-                  Les plus grand héros vont devoir s'allier face au plus
-                  dangereux super-vilain du multivers.
-                </p>
-
-                <a class="bouton" href="movie.html?id=tt1375666">
-                  En savoir plus
-                  <span class="surligner">sur Avengers Doomsday </span>
-                </a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="movie_card">
-              <img
-                src="img/affiche_Odysse.webp"
-                alt="Affiche du film L'Odyssée"
-              />
-              <div class="description">
-                <h2>L'Odyssée</h2>
-                <p>
-                  Suivait Ulysse à travers la Grèce, tentant de rentrer chez
-                  lui.
-                </p>
-
-                <a class="bouton" href="movie.html">
-                  En savoir plus
-                  <span class="surligner">sur L'Odyssée </span>
-                </a>
-              </div>
-            </article>
-          </li>
-          <li>
-            <article class="movie_card">
-              <img
-                src="img/Affiche_le_corset.webp"
-                alt="Affiche du film le corset"
-              />
-              <div class="description">
-                <h2>Le Corset</h2>
-                <p>Un petit garçons doit surmonter un problème penchant.</p>
-
-                <a class="bouton" href="movie.htm">
-                  En savoir plus
-                  <span class="surligner">sur Le Corset </span>
-                </a>
-              </div>
-            </article>
-          </li>
-        </ul>
+        <ul class="movie_list" id="movie-list"></ul>
 
         <button
           class="fleche_droite"
@@ -131,5 +136,6 @@
     <footer class="bas">
       <p>Données prises sur OMDb</p>
     </footer>
+    <script type="module" src="js/index.js"></script>
   </body>
 </html>
