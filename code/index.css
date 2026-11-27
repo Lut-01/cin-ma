@@ -26,6 +26,7 @@ body {
   padding: 1rem;
   max-width: 1200px;
   margin: 0 auto;
+  min-height: 70vh;
 }
 
 h1 {
@@ -360,4 +361,48 @@ button:focus-visible {
     grid-template-columns: minmax(220px, 1fr) 2fr;
     align-items: start;
   }
+}
+
+.recherche {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 500px;
+  margin-bottom: 1rem;
+}
+
+.recherche label {
+  font-weight: 700;
+  color: var(--rouge);
+}
+
+.champ_recherche {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font: inherit;
+  color: var(--texte);
+  background: #ffffff;
+  border: 3px solid var(--rouge);
+  border-radius: 999px;
+}
+
+.champ_recherche:focus-visible {
+  outline: 3px solid var(--texte);
+  outline-offset: 3px;
+}
+
+.annee {
+  margin: 0;
+  color: var(--texte_doux);
+  font-size: 0.95rem;
+}
+
+#charger-plus {
+  width: max-content;
+  margin: 0 auto 2rem;
+}
+
+#charger-plus:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
