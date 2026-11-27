@@ -1,23 +1,21 @@
 import { getFilmParId, rechercherFilms } from "./api.js";
 
-// Le mot-clé qui détermine les films. Tu peux le changer (ex. "war", "space", "love").
 const TERME = "adventure";
-const MAX_PAGES = 10; // OMDb ne renvoie pas plus de 100 résultats par recherche
-const VITESSE_SURVOL = 3; // pixels par image quand le pointeur reste sur une flèche
-const MARGE_CHARGEMENT = 600; // on charge la suite quand il reste moins de 600 px à droite
+const MAX_PAGES = 10;
+const VITESSE_SURVOL = 3;
+const MARGE_CHARGEMENT = 600;
 
 let page = 1;
 let enCours = false;
 let termine = false;
 let defilementId = null;
-const cache = new Map(); // détails déjà reçus, pour ne pas rappeler l'API
+const cache = new Map();
 
 const liste = document.getElementById("movie-list");
 const boutonGauche = document.getElementById("precedent");
 const boutonDroite = document.getElementById("suivant");
 const statut = document.getElementById("statut");
 
-// Récupère les détails d'un film (résumé, etc.), en gardant le résultat en mémoire
 function getFilm(id) {
   if (!cache.has(id)) {
     cache.set(
@@ -31,7 +29,6 @@ function getFilm(id) {
   return cache.get(id);
 }
 
-// Crée une carte de film : seulement l'affiche et le bouton « En savoir plus »
 function creerCarte(film) {
   const li = document.createElement("li");
   const article = document.createElement("article");
@@ -56,7 +53,6 @@ function creerCarte(film) {
   return li;
 }
 
-// Charge la page de résultats suivante et l'ajoute à droite de la liste
 async function chargerLot() {
   if (enCours || termine) return;
   enCours = true;
@@ -69,7 +65,7 @@ async function chargerLot() {
     page++;
     statut.textContent = "Films mis à jour.";
   } catch (erreur) {
-    termine = true; // on s'arrête pour ne pas relancer la demande en boucle
+    termine = true;
     statut.textContent = "Impossible de charger d'autres films.";
     console.error(erreur);
   } finally {
@@ -82,7 +78,6 @@ async function chargerLot() {
   }
 }
 
-// Si on est presque au bout de la liste, on charge la suite
 function verifierRemplissage() {
   const presDuBout =
     liste.scrollLeft + liste.clientWidth >=
@@ -90,36 +85,20 @@ function verifierRemplissage() {
   if (presDuBout) chargerLot();
 }
 
-// Les flèches sont grisées quand on est tout à gauche
 function majBoutonGauche() {
   boutonGauche.disabled = liste.scrollLeft <= 0;
 }
 
-// Renvoie la position (en px) de la carte visible en premier, à gauche
-function indexVisible() {
-  const cartes = liste.querySelectorAll("li");
-  for (let i = 0; i < cartes.length; i++) {
-    if (cartes[i].offsetLeft >= liste.scrollLeft - 1) return i;
-  }
-  return 0;
-}
-
 // Avance ou recule de 10 films d'un coup, en douceur
 function avancerRapidement(direction) {
-  const cartes = liste.querySelectorAll("li");
-  if (cartes.length === 0) return;
+  const carte = liste.querySelector("li");
+  if (!carte) return;
 
+  const espace = parseFloat(getComputedStyle(liste).columnGap) || 0;
+  const pas = carte.offsetWidth + espace;
   const nombreDeFilms = 10;
-  const indexCible = Math.min(
-    Math.max(indexVisible() + direction * nombreDeFilms, 0),
-    cartes.length - 1,
-  );
 
-  cartes[indexCible].scrollIntoView({
-    behavior: "smooth",
-    block: "nearest",
-    inline: "start",
-  });
+  liste.scrollBy({ left: direction * pas * nombreDeFilms, behavior: "smooth" });
 }
 
 // Défilement continu tant que le pointeur reste sur la flèche
