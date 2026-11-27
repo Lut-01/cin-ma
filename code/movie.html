@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="../img/popcorn.png" />
+    <title>Détails de film, MovieStream</title>
+  </head>
+  <body>
+    <div class="rayures" aria-hidden="true"></div>
+
+    <header id="site_header">
+      <p class="Titre"><span aria-hidden="true">🍿</span>MovieStream</p>
+      <nav aria-label="Barre de Navigation">
+        <ul class="nav">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="search.html">Recherche</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="rayures" aria-hidden="true"></div>
+
+    <main id="contenu">
+      <p id="statut" class="statut" role="status" aria-live="polite">
+        Chargement du film…
+      </p>
+
+      <article id="film" class="detail" hidden>
+        <div>
+          <img id="film-affiche" class="affiche" alt="" />
+          <div id="film-sans-affiche" class="affiche_absente" hidden>
+            Pas d'affiche
+          </div>
+        </div>
+
+        <div>
+          <h1 id="film-titre"></h1>
+          <p id="film-meta" class="meta"></p>
+
+          <h2>Résumé</h2>
+          <p id="film-resume"></p>
+
+          <dl class="infos">
+            <dt>Réalisateur</dt>
+            <dd id="film-realisateur"></dd>
+            <dt>Genre</dt>
+            <dd id="film-genre"></dd>
+            <dt>Acteurs</dt>
+            <dd id="film-acteurs"></dd>
+            <dt>Notes</dt>
+            <dd><ul id="film-notes" class="notes"></ul></dd>
+            <dt>Sortie en DVD</dt>
+            <dd id="film-dvd"></dd>
+          </dl>
+
+          <a class="bouton retour" href="index.html">Retour à l'accueil</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="bas">
+      <p>Données prises sur OMDb</p>
+    </footer>
+
+    <script type="module" src="./js/movie.js"></script>
+  </body>
+</html>
