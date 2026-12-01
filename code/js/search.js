@@ -99,7 +99,7 @@ async function chargerPage() {
 
   try {
     const films = await rechercherFilms(termeCourant, pageCourante);
-    if (idRequete !== derniereRequete) return; // une recherche plus récente a été lancée
+    if (idRequete !== derniereRequete) return;
 
     liste.append(...films.map(creerCarte));
     afficherStatut(`Résultats pour « ${termeCourant} ».`);
