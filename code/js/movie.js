@@ -3,10 +3,8 @@ import { getFilmParId } from "./api.js";
 const statut = document.querySelector("#statut");
 const film = document.querySelector("#film");
 
-// L'identifiant du film vient de l'URL : movie.html?id=tt2015381
 const id = new URLSearchParams(window.location.search).get("id");
 
-// OMDb renvoie "N/A" quand une information manque
 function valeurOuDefaut(valeur, defaut) {
   return !valeur || valeur === "N/A" ? defaut : valeur;
 }
@@ -17,7 +15,6 @@ function afficherStatut(message, estErreur = false) {
   statut.classList.toggle("erreur", estErreur);
 }
 
-// "09 Dec 2014" -> "9 décembre 2014" (si la date n'est pas lisible, on la garde telle quelle)
 function formaterDate(texte) {
   if (!texte || texte === "N/A") {
     return "Non disponible";
@@ -124,3 +121,40 @@ async function init() {
 }
 
 init();
+
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = sessionStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("theme");
+}
+
+function updateThemeToggle() {
+  const isDarkTheme = document.body.classList.contains("theme");
+
+  themeToggle.setAttribute("aria-pressed", isDarkTheme);
+
+  themeToggle.setAttribute(
+    "aria-label",
+    isDarkTheme ? "Activer le thème jour" : "Activer le thème nuit",
+  );
+
+  themeToggle.querySelector(".texte_enseigne").textContent = isDarkTheme
+    ? "LUMIÈRE"
+    : "ACTION";
+}
+
+if (themeToggle) {
+  updateThemeToggle();
+
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("theme");
+
+    const isDarkTheme = document.body.classList.contains("theme");
+
+    sessionStorage.setItem("theme", isDarkTheme ? "dark" : "light");
+
+    updateThemeToggle();
+  });
+}

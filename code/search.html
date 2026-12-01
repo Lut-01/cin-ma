@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="index.css" />
+    <link rel="icon" href="../img/popcorn.png" />
+    <script type="module" src="./js/search.js"></script>
+    <title>Recherche de films, MovieStream</title>
+  </head>
+  <body>
+    <div class="rayures" aria-hidden="true"></div>
+
+    <header id="site_header">
+      <p class="Titre"><span aria-hidden="true">🍿</span>MovieStream</p>
+      <nav aria-label="Barre de Navigation">
+        <ul class="nav">
+          <button
+            type="button"
+            id="themeToggle"
+            class="enseigne"
+            aria-label="Activer le theme sombre"
+            aria-pressed="false"
+          >
+            <span class="cadre_enseigne">
+              <span class="ampoules" aria-hidden="true"></span>
+              <span class="texte_enseigne">ACTION</span>
+            </span>
+          </button>
+          <li>
+            <a href="index.html" aria-current="page" class="lien_accueil">
+              <span class="texte_accueil">Accueil</span>
+              <img
+                src="img/popcorn-icon.png"
+                class="popcorn"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                src="img/popcorn-icon.png"
+                class="popcorn"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                src="img/popcorn-icon.png"
+                class="popcorn"
+                alt=""
+                aria-hidden="true"
+              />
+            </a>
+          </li>
+          <li><a href="search.html" aria-current="page">Recherche</a></li>
+        </ul>
+      </nav>
+    </header>
+    <div class="rayures" aria-hidden="true"></div>
+
+    <main id="contenu">
+      <h1>Rechercher un film</h1>
+
+      <div class="recherche" role="search">
+        <label for="recherche">Titre du film</label>
+        <input
+          id="recherche"
+          class="champ_recherche"
+          type="search"
+          autocomplete="off"
+          placeholder="Ex : Guardians of the Galaxy"
+        />
+      </div>
+
+      <p id="statut" class="statut" role="status" aria-live="polite">
+        Tapez au moins 3 lettres pour lancer la recherche.
+      </p>
+
+      <ul class="grille_films" id="movie-list"></ul>
+
+      <button id="charger-plus" class="bouton" type="button" hidden>
+        Charger plus de résultats
+      </button>
+    </main>
+
+    <footer class="bas">
+      <p>Données prises sur OMDb</p>
+    </footer>
+
+    <script type="module" src="./js/search.js"></script>
+  </body>
+</html>

@@ -89,7 +89,6 @@ function majBoutonGauche() {
   boutonGauche.disabled = liste.scrollLeft <= 0;
 }
 
-// Avance ou recule de 10 films d'un coup, en douceur
 function avancerRapidement(direction) {
   const carte = liste.querySelector("li");
   if (!carte) return;
@@ -101,7 +100,6 @@ function avancerRapidement(direction) {
   liste.scrollBy({ left: direction * pas * nombreDeFilms, behavior: "smooth" });
 }
 
-// Défilement continu tant que le pointeur reste sur la flèche
 function boucleDefilement(direction) {
   liste.scrollLeft += direction * VITESSE_SURVOL;
   defilementId = requestAnimationFrame(() => boucleDefilement(direction));
@@ -117,7 +115,6 @@ function arreterDefilement() {
   defilementId = null;
 }
 
-// Écouteurs
 liste.addEventListener("scroll", () => {
   majBoutonGauche();
   verifierRemplissage();
@@ -131,6 +128,43 @@ boutonDroite.addEventListener("mouseleave", arreterDefilement);
 boutonGauche.addEventListener("mouseenter", () => demarrerDefilement(-1));
 boutonGauche.addEventListener("mouseleave", arreterDefilement);
 
-// Démarrage
 majBoutonGauche();
 chargerLot();
+
+const themeToggle = document.getElementById("themeToggle");
+
+const savedTheme = sessionStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("theme");
+}
+
+function updateThemeToggle() {
+  const isDarkTheme = document.body.classList.contains("theme");
+
+  themeToggle.setAttribute("aria-pressed", isDarkTheme);
+
+  themeToggle.setAttribute(
+    "aria-label",
+    isDarkTheme ? "Activer le thème jour" : "Activer le thème nuit",
+  );
+
+  themeToggle.querySelector(".texte_enseigne").textContent = isDarkTheme
+    ? "LUMIÈRE"
+    : "ACTION";
+}
+
+if (themeToggle) {
+  updateThemeToggle();
+
+  // Changement de thème au clic
+  themeToggle.addEventListener("click", () => {
+    document.body.classList.toggle("theme");
+
+    const isDarkTheme = document.body.classList.contains("theme");
+
+    sessionStorage.setItem("theme", isDarkTheme ? "dark" : "light");
+
+    updateThemeToggle();
+  });
+}

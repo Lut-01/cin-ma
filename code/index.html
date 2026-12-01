@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="index.css" />
     <link rel="icon" href="../img/popcorn.png" />
+    <script type="module" src="./js/index.js"></script>
     <title>MovieStream</title>
   </head>
   <body>
@@ -14,7 +15,41 @@
       <p class="Titre"><span aria-hidden="true">🍿</span>MovieStream</p>
       <nav aria-label="Barre de Navigation">
         <ul class="nav">
-          <li><a href="index.html" aria-current="page">Accueil</a></li>
+          <button
+            type="button"
+            id="themeToggle"
+            class="enseigne"
+            aria-label="Activer le theme sombre"
+            aria-pressed="false"
+          >
+            <span class="cadre_enseigne">
+              <span class="ampoules" aria-hidden="true"></span>
+              <span class="texte_enseigne">ACTION</span>
+            </span>
+          </button>
+          <li>
+            <a href="index.html" aria-current="page" class="lien_accueil">
+              <span class="texte_accueil">Accueil</span>
+              <img
+                src="img/popcorn-icon.png"
+                class="popcorn"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                src="img/popcorn-icon.png"
+                class="popcorn"
+                alt=""
+                aria-hidden="true"
+              />
+              <img
+                src="img/popcorn-icon.png"
+                class="popcorn"
+                alt=""
+                aria-hidden="true"
+              />
+            </a>
+          </li>
           <li><a href="search.html">Recherche</a></li>
         </ul>
       </nav>
