@@ -1,4 +1,5 @@
-const API_KEY = import.meta.env.VITE_OMDB_KEY;
+import { API_KEY } from "./config.js";
+
 const BASE_URL = "https://www.omdbapi.com/";
 
 export async function getFilmParId(imdbId) {
