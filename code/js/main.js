@@ -157,7 +157,6 @@ function updateThemeToggle() {
 if (themeToggle) {
   updateThemeToggle();
 
-  // Changement de thème au clic
   themeToggle.addEventListener("click", () => {
     document.body.classList.toggle("theme");
 
