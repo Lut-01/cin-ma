@@ -14,18 +14,20 @@
       <p class="Titre"><span aria-hidden="true">🍿</span>MovieStream</p>
       <nav aria-label="Barre de Navigation">
         <ul class="nav">
-          <button
-            type="button"
-            id="themeToggle"
-            class="enseigne"
-            aria-label="Activer le theme sombre"
-            aria-pressed="false"
-          >
-            <span class="cadre_enseigne">
-              <span class="ampoules" aria-hidden="true"></span>
-              <span class="texte_enseigne">ACTION</span>
-            </span>
-          </button>
+          <li>
+            <button
+              type="button"
+              id="themeToggle"
+              class="enseigne"
+              aria-label="Activer le theme sombre"
+              aria-pressed="false"
+            >
+              <span class="cadre_enseigne">
+                <span class="ampoules" aria-hidden="true"></span>
+                <span class="texte_enseigne">ACTION</span>
+              </span>
+            </button>
+          </li>
           <li>
             <a href="accueil.html" aria-current="page" class="lien_accueil">
               <span class="texte_accueil">Accueil</span>
@@ -54,7 +56,6 @@
       </nav>
     </header>
     <div class="rayures" aria-hidden="true"></div>
-    <p class="surligner" id="statut" aria-live="polite"></p>
 
     <main id="contenu">
       <div class="titre_films">
@@ -68,15 +69,15 @@
               alt="Affiche du film Gardiens of the Galaxy"
             />
             <div class="description">
-              <h2>Gardiens of the Galaxy</h2>
+              <h2>Guardians of the Galaxy</h2>
               <p>
-                Une bande de hors-la-loi vas devoir faire équipe pour sauver la
+                Une bande de hors-la-loi va devoir faire équipe pour sauver la
                 galaxie.
               </p>
 
               <a class="bouton" href="movie.html?id=tt2015381">
                 En savoir plus
-                <span class="surligner">sur Gardiens of the Galaxy </span>
+                <span class="surligner">sur Guardians of the Galaxy </span>
               </a>
             </div>
           </article>
@@ -90,8 +91,8 @@
             <div class="description">
               <h2>Avengers Doomsday</h2>
               <p>
-                Les plus grand héros vont devoir s'allier face au plus dangereux
-                super-vilain du multivers.
+                Les plus grands héros vont devoir s'allier face au plus
+                dangereux super-vilain du multivers.
               </p>
 
               <a class="bouton" href="movie.html?id=tt21357150">
@@ -110,7 +111,7 @@
             <div class="description">
               <h2>L'Odyssée</h2>
               <p>
-                Suivait Ulysse à travers la Grèce, tentant de rentrer chez lui.
+                Suivez Ulysse à travers la Grèce, tentant de rentrer chez lui.
               </p>
 
               <a class="bouton" href="movie.html?id=tt33764258">
@@ -128,7 +129,7 @@
             />
             <div class="description">
               <h2>Le Corset</h2>
-              <p>Un petit garçons doit surmonter un problème penchant.</p>
+              <p>Un petit garçon doit surmonter un problème penchant.</p>
 
               <a class="bouton" href="movie.html?id=tt36639956">
                 En savoir plus
@@ -139,6 +140,7 @@
         </li>
       </ul>
       <h2 class="titre_section">Autre Films</h2>
+      <p class="statut" id="statut" role="status" aria-live="polite"></p>
 
       <div class="zone_films">
         <button
