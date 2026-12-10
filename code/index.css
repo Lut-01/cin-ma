@@ -335,25 +335,25 @@ footer {
   font-family: Verdana, Geneva, Tahoma, sans-serif;
 }
 
-.pied-contenu {
+.bas_contenu {
   display: flex;
   flex-direction: column;
   height: 100%;
   padding: 2rem clamp(0rem, 5vw, 75px);
 }
 
-.pied-haut {
+.bas_sommet {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 30px;
 }
 
-.pied-infos {
+.bas_infos {
   max-width: 500px;
 }
 
-.nav-pied {
+.bas_nav {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-around;
@@ -362,7 +362,7 @@ footer {
   margin: 40px 0;
 }
 
-.nav-pied ul {
+.bas_nav ul {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -372,20 +372,20 @@ footer {
   margin: 0;
 }
 
-.pied-contenu a {
+.bas_contenu a {
   color: white;
   text-decoration: none;
   font-size: 15px;
   font-family: helvetica;
 }
 
-.pied-contenu a:hover {
+.bas_contenu a:hover {
   color: #ffffff;
   font-weight: 700;
   border-bottom: 2px solid #ffffff;
 }
 
-body.theme .pied-contenu a:hover {
+body.theme .bas_contenu a:hover {
   color: var(--rouge);
   border-bottom-color: var(--rouge);
 }
@@ -394,11 +394,11 @@ body.theme .pied-contenu a:hover {
   outline-color: #ffffff;
 }
 
-.bas .pied-infos p + p {
+.bas .bas_infos p + p {
   margin-top: 1.5rem;
 }
 
-.pied-texte {
+.bas_texte {
   font-size: clamp(1rem, 4vw, 20px);
   overflow-wrap: anywhere;
   margin-bottom: 10px;
@@ -731,49 +731,13 @@ body.theme .bas {
   color: #f8e9df;
 }
 
-::-webkit-scrollbar {
-  width: 12px;
+html {
+  scrollbar-color: #d3caca #fcf6f5;
+  scrollbar-width: thin;
 }
 
-::-webkit-scrollbar-track {
-  background: #fcf6f5;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #d3caca;
-  border-radius: 10px;
-  border: 3px solid #fcf6f5;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #990011;
-}
-
-:root:has(body.theme)::-webkit-scrollbar-track,
-body.theme ::-webkit-scrollbar-track {
-  background: #121212;
-}
-
-:root:has(body.theme)::-webkit-scrollbar-thumb,
-body.theme ::-webkit-scrollbar-thumb {
-  background: #444444;
-  border: 3px solid #121212;
-}
-
-:root:has(body.theme)::-webkit-scrollbar-thumb:hover,
-body.theme ::-webkit-scrollbar-thumb:hover {
-  background: #777777;
-}
-
-@supports not selector(::-webkit-scrollbar) {
-  :root {
-    scrollbar-color: #d3caca #fcf6f5;
-    scrollbar-width: thin;
-  }
-
-  :root:has(body.theme) {
-    scrollbar-color: #444444 #121212;
-  }
+html:has(body.theme) {
+  scrollbar-color: #444444 #121212;
 }
 
 @media (max-width: 599px) {
