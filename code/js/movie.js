@@ -96,7 +96,9 @@ function afficherFilm(donnees) {
     donnees.Actors,
     "Non renseignés",
   );
-  document.querySelector("#film-dvd").textContent = formaterDate(donnees.DVD);
+  document.querySelector("#date_sortie").textContent = formaterDate(
+    donnees.Released,
+  );
 
   afficherAffiche(donnees);
   afficherNotes(donnees.Ratings);

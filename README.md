@@ -8,7 +8,7 @@ Fonctionnalités du site:
 
 Accueil : une sélection de films tendances et un carrousel « Autres films » chargé au fil du défilement
 Recherche : résultats affichés pendant la saisie (à partir de 3 lettres), avec un bouton pour en charger davantage
-Fiche film : affiche, année, durée, résumé, réalisateur, genre, acteurs, notes et date de sortie en DVD
+Fiche film : affiche, année, durée, résumé, réalisateur, genre, acteurs, notes et date de Date de Sortie
 Thème jour / nuit : bouton en forme d'enseigne de cinéma, choix conservé tant que l'onglet reste ouvert
 Responsive : la mise en page s'adapte au mobile, à la tablette et à l'ordinateur
 Accessibilité : attributs ARIA, contour de focus visible et messages de statut
@@ -66,7 +66,7 @@ Limites connues:
 
 Les informations renvoyées par OMDb (résumé, genre, etc.) sont en anglais
 La recherche fonctionne mieux avec les titres originaux
-Certains films n'ont pas d'affiche ou de date de sortie en DVD
+Certains films n'ont pas d'affiche ou de date de Date de Sortie
 
 Auteur:
 
