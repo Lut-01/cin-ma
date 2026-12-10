@@ -405,7 +405,7 @@ body.theme .pied-contenu a:hover {
 }
 
 .slogan {
-  font-size: clamp(2.25rem, 9vw, 6rem);
+  font-size: clamp(2rem, 8vw, 5rem);
   line-height: 1.15;
   margin-bottom: 0;
   font-family: Georgia, serif;
