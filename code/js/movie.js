@@ -25,8 +25,8 @@ function formaterDate(texte) {
     return texte;
   }
   return date.toLocaleDateString("fr-FR", {
-    day: "numeric",
-    month: "long",
+    day: "2-digit",
+    month: "2-digit",
     year: "numeric",
   });
 }
